@@ -2207,3 +2207,45 @@ a.contact-item:hover {
 @media (max-width: 620px) {
   .rev-tab { padding: 8px 14px; font-size: 13px; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ШАПКА СЕКЦИИ (.sec-hd) — раньше класса вообще не было в CSS,
+   из-за этого блок «Наші майстри» выпадал из общего стиля:
+   другой шрифт, без капса, кикер без трекинга.
+   ═══════════════════════════════════════════════════════════ */
+.sec-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 26px;
+}
+.sec-hd-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sec-hd h2 {
+  font-family: var(--disp);
+  font-size: clamp(32px, 8vw, 52px);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+  text-wrap: balance;
+}
+.sec-hd h2 span { color: var(--hot); }
+.sec-note {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .sec-hd { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sec-note { font-size: 14px; }
+}

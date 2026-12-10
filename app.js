@@ -397,7 +397,7 @@
         igMeta.className = "rev-ig-meta";
         igMeta.innerHTML = '<span class="rev-ig-tag">Instagram</span>' +
           '<a class="rev-ig-link" href="' + igUrl + '" target="_blank" rel="noopener">' + igSvg +
-          '<span>Відгук в Instagram ↗</span></a>';
+          '<span>Дивитись в Instagram ↗</span></a>';
         card.appendChild(igMeta);
       } else {
         var meta = document.createElement("div");
