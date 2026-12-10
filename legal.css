@@ -1,0 +1,120 @@
+/* Страница условий и конфиденциальности.
+   Задача: читаемо, спокойно, без дизайнерских эффектов.
+   Это документ, а не витрина. */
+
+:root {
+  --bg: #ffffff;
+  --ink: #1a1a1a;
+  --ink-2: #55524f;
+  --rule: #e4e0dc;
+  --hot: #c2185b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.68;
+  overflow-wrap: break-word;
+}
+
+::selection { background: #ffd9e6; color: #1a1a1a; }
+
+a { color: var(--hot); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+
+.lg-hdr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lg-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .01em;
+}
+.lg-logo img { border-radius: 50%; }
+
+.lg-back {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.lg-back:hover { color: var(--hot); }
+
+.lg-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.lg-wrap h1 {
+  font-size: clamp(26px, 4.4vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+
+.lg-date {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-bottom: 34px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lg-wrap h2 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 34px 0 10px;
+  letter-spacing: -.005em;
+}
+
+.lg-wrap p { margin-bottom: 12px; }
+.lg-wrap p + p { margin-top: 0; }
+
+.lg-wrap ul {
+  margin: 6px 0 14px 22px;
+}
+.lg-wrap li { margin-bottom: 6px; }
+
+.lg-ftr {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 22px 24px 48px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.lg-ftr a { color: var(--ink-2); }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .lg-hdr { padding: 18px 18px; }
+  .lg-wrap { padding: 30px 18px 48px; }
+  .lg-wrap ul { margin-left: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
