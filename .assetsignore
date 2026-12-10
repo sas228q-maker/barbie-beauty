@@ -1,0 +1,8 @@
+﻿.git
+.gitignore
+node_modules
+worker.js
+wrangler.jsonc
+wrangler.toml
+functions
+README.md

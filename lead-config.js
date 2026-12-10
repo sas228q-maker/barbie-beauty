@@ -6,13 +6,12 @@
    chat сейчас = аккаунт заказчика (тестовый режим).
    Когда студия нажмёт Start у бота - заменить на её chat_id. */
 window.SH_LEAD = {
-  /* endpoint — адрес серверной функции на Cloudflare Pages.
-     Пусто = форма шлёт напрямую в Telegram (режим GitHub Pages).
-     Когда Cloudflare заработает, поставить: endpoint: "/api/lead",
-     и тогда токен ниже можно удалить совсем. */
-  endpoint: "",
-  token: "9099298409:AAGfMNP5OfPbxDNOAJdhxfXj-BVOKujO1Ec",
-  chat: "6388838960",
+  /* endpoint — серверный обработчик на Cloudflare.
+     Форма шлёт заявку туда, токен бота остаётся в секретах Cloudflare
+     и в браузер не попадает. */
+  endpoint: "/api/lead",
+  token: "",
+  chat: "",
   bot: "barbiebeautydubno_bot",
   owner: "Sanik9991"
 };

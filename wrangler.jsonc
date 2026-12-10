@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "barbie-beauty",
+  "main": "worker.js",
+  "compatibility_date": "2025-11-01",
+
+  // Статика сайта лежит в корне репозитория.
+  // Воркер запускается первым для всех запросов: он обрабатывает /api/lead,
+  // а остальное отдаёт через env.ASSETS.
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
