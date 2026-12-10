@@ -44,7 +44,15 @@ function buildText(data) {
     "Телефон: " + (clean(data.phone) || "-"),
   ];
   if (kind === "booking") {
-    if (data.service) lines.push("Послуга: " + clean(data.service));
+    const list = Array.isArray(data.services)
+      ? data.services.map(clean).filter(Boolean)
+      : [];
+    if (list.length > 1) {
+      lines.push("Послуги (" + list.length + "):");
+      list.forEach((s) => lines.push("  - " + s));
+    } else if (list.length === 1 || data.service) {
+      lines.push("Послуга: " + (list[0] || clean(data.service)));
+    }
     if (data.master) lines.push("Майстер: " + clean(data.master));
     if (data.date) lines.push("Дата: " + clean(data.date));
     if (data.time) lines.push("Час: " + clean(data.time));

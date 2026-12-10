@@ -184,7 +184,14 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
     cs.querySelectorAll(".cselect-opt").forEach(function (opt) {
-      opt.addEventListener("click", function () {
+      opt.addEventListener("click", function (e) {
+        // мультивыбор (послуги): клик переключает пункт, окно не закрывается
+        if (cs.hasAttribute("data-multi")) {
+          e.stopPropagation();   // иначе глобальный обработчик закроет список
+          opt.classList.toggle("is-selected");
+          renderServiceSelection();
+          return;
+        }
         setSelectValue(cs, opt.getAttribute("data-val"));
         closeAllSelects(null);
       });
@@ -195,28 +202,127 @@
     if (e.key === "Escape") closeAllSelects(null);
   });
 
+  // ── пакет услуг: собираем выбранное из опций + добавленные вручную
+  var extraServices = [];
+
+  function serviceCs() {
+    return document.querySelector('[data-cselect="service"]');
+  }
+
+  function selectedServiceLabels() {
+    var cs = serviceCs();
+    var out = [];
+    if (cs) {
+      cs.querySelectorAll(".cselect-opt.is-selected").forEach(function (o) {
+        out.push(o.getAttribute("data-val") || o.textContent.trim());
+      });
+    }
+    extraServices.forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); });
+    return out;
+  }
+
+  function renderServiceSelection() {
+    var cs = serviceCs();
+    if (!cs) return;
+    var labels = selectedServiceLabels();
+    var input = cs.querySelector("input[name='service']");
+    var btn = cs.querySelector(".cselect-btn");
+    var valEl = cs.querySelector(".cselect-val");
+    var priceEl = cs.querySelector(".cselect-price");
+
+    if (input) input.value = labels.join(", ");
+    if (btn) btn.classList.toggle("is-placeholder", labels.length === 0);
+    if (valEl) {
+      valEl.textContent = labels.length === 0
+        ? "Оберіть послугу"
+        : (labels.length === 1 ? labels[0] : labels.length + " послуги обрано");
+    }
+    if (priceEl) {
+      var sum = 0, hasSum = false;
+      if (cs) {
+        cs.querySelectorAll(".cselect-opt.is-selected").forEach(function (o) {
+          var p = (o.getAttribute("data-price") || "").replace(/[^\d]/g, "");
+          if (p) { sum += parseInt(p, 10); hasSum = true; }
+        });
+      }
+      priceEl.textContent = hasSum && labels.length > 1 ? "≈ " + sum + " ₴" : "";
+    }
+
+    // чипы под селектом
+    var chips = document.querySelector("[data-service-chips]");
+    if (!chips) return;
+    chips.innerHTML = "";
+    chips.hidden = labels.length === 0;
+    labels.forEach(function (label) {
+      var chip = document.createElement("span");
+      chip.className = "svc-chip";
+      var text = document.createElement("span");
+      text.textContent = label;
+      var x = document.createElement("button");
+      x.type = "button";
+      x.setAttribute("aria-label", "Прибрати послугу " + label);
+      x.textContent = "×";
+      x.addEventListener("click", function () {
+        removeService(label);
+      });
+      chip.appendChild(text);
+      chip.appendChild(x);
+      chips.appendChild(chip);
+    });
+  }
+
+  function removeService(label) {
+    var cs = serviceCs();
+    if (cs) {
+      cs.querySelectorAll(".cselect-opt").forEach(function (o) {
+        if ((o.getAttribute("data-val") || o.textContent.trim()) === label) {
+          o.classList.remove("is-selected");
+        }
+      });
+    }
+    var i = extraServices.indexOf(label);
+    if (i !== -1) extraServices.splice(i, 1);
+    renderServiceSelection();
+  }
+
+  // кнопка «Готово» внизу списка услуг - закрывает окно, чтобы были видны чипы
+  (function initMultiDone() {
+    var cs = document.querySelector('[data-cselect="service"][data-multi]');
+    if (!cs) return;
+    var list = cs.querySelector(".cselect-list");
+    if (!list || list.querySelector(".cselect-done")) return;
+    var li = document.createElement("li");
+    li.className = "cselect-done";
+    li.setAttribute("role", "button");
+    li.setAttribute("tabindex", "0");
+    li.textContent = "Готово";
+    function closeIt(e) {
+      if (e) e.stopPropagation();
+      closeAllSelects(null);
+    }
+    li.addEventListener("click", closeIt);
+    li.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") closeIt(e);
+    });
+    list.appendChild(li);
+  })();
+
   function pickCustomService(label, price) {
     setBookMode("booking");
     var cs = document.querySelector('[data-cselect="service"]');
     if (!cs) return;
     var opts = cs.querySelectorAll(".cselect-opt");
-    var matched = false;
+    var matched = null;
     opts.forEach(function (o) {
-      if (o.getAttribute("data-val") === label) matched = true;
+      if (o.getAttribute("data-val") === label) matched = o;
     });
     if (matched) {
-      setSelectValue(cs, label);
-    } else {
-      var input = cs.querySelector("input[type='hidden']");
-      var btn = cs.querySelector(".cselect-btn");
-      var valEl = cs.querySelector(".cselect-val");
-      var priceEl = cs.querySelector(".cselect-price");
-      opts.forEach(function (o) { o.classList.remove("is-selected"); });
-      if (input) input.value = label + (price ? " (" + price + ")" : "");
-      if (valEl) valEl.textContent = label;
-      if (priceEl) priceEl.textContent = price || "";
-      if (btn) btn.classList.remove("is-placeholder");
+      // из прайса: не снимаем уже выбранное, а добавляем к пакету
+      matched.classList.add("is-selected");
+    } else if (extraServices.indexOf(label) === -1) {
+      extraServices.push(price ? label + " (" + price + ")" : label);
     }
+    renderServiceSelection();
   }
 
   document.querySelectorAll("[data-pick-service]").forEach(function (el) {
@@ -511,6 +617,7 @@
       phone: field(form, "phone"),
       company: field(form, "company"),
       service: field(form, "service"),
+      services: selectedServiceLabels(),
       master: field(form, "master"),
       date: field(form, "date"),
       time: field(form, "time")
