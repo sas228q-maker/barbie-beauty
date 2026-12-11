@@ -98,6 +98,8 @@ async function handleLead(request, env) {
           chat_id: env.TG_CHAT,
           text: buildText(data),
           disable_web_page_preview: true,
+          // если задан TG_THREAD - шлём в конкретную ветку группы
+          ...(env.TG_THREAD ? { message_thread_id: Number(env.TG_THREAD) } : {}),
         }),
       }
     );
@@ -119,7 +121,8 @@ export default {
         return json({
           ok: true,
           ready: Boolean(env.TG_TOKEN && env.TG_CHAT),
-          hint: "POST сюда отправляет заявку в Telegram",
+          thread: env.TG_THREAD || null,
+      hint: "POST сюда отправляет заявку в Telegram",
         });
       }
       return json({ ok: false, error: "Метод не підтримується" }, 405);
