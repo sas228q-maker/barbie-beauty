@@ -88,27 +88,44 @@ async function handleLead(request, env) {
     return json({ ok: false, error: "Не налаштовано прийом заявок" }, 500);
   }
 
-  try {
-    const res = await fetch(
-      `https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: env.TG_CHAT,
-          text: buildText(data),
-          disable_web_page_preview: true,
-          // если задан TG_THREAD - шлём в конкретную ветку группы
-          ...(env.TG_THREAD ? { message_thread_id: Number(env.TG_THREAD) } : {}),
-        }),
-      }
-    );
-    const result = await res.json();
-    if (result && result.ok) return json({ ok: true });
-    return json({ ok: false, error: "Не вдалося надіслати" }, 502);
-  } catch {
-    return json({ ok: false, error: "Немає звʼязку з Telegram" }, 502);
+  const text = buildText(data);
+
+  async function send(chatId, threadId) {
+    const body = {
+      chat_id: chatId,
+      text,
+      disable_web_page_preview: true,
+    };
+    if (threadId) body.message_thread_id = Number(threadId);
+    const res = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return res.json();
   }
+
+  // 1. основная доставка - в группу, в ветку «Записи»
+  try {
+    const r = await send(env.TG_CHAT, env.TG_THREAD);
+    if (r && r.ok) return json({ ok: true });
+  } catch {
+    /* падаем в резерв */
+  }
+
+  // 2. резерв - личный чат владельца, без ветки.
+  //    Срабатывает, если бота убрали из группы, ветку удалили,
+  //    группу заархивировали или Telegram ответил ошибкой
+  if (env.TG_FALLBACK) {
+    try {
+      const r2 = await send(env.TG_FALLBACK, null);
+      if (r2 && r2.ok) return json({ ok: true, via: "fallback" });
+    } catch {
+      /* ниже вернём ошибку */
+    }
+  }
+
+  return json({ ok: false, error: "Не вдалося надіслати" }, 502);
 }
 
 export default {
@@ -122,6 +139,7 @@ export default {
           ok: true,
           ready: Boolean(env.TG_TOKEN && env.TG_CHAT),
           thread: env.TG_THREAD || null,
+      fallback: Boolean(env.TG_FALLBACK),
       hint: "POST сюда отправляет заявку в Telegram",
         });
       }
