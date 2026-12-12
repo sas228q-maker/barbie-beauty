@@ -58,7 +58,7 @@
 
 <link rel="preload" as="image" href="img/hero.jpg?v=5" media="(min-width: 721px)" fetchpriority="high">
 
-<link rel="stylesheet" href="style.css?v=65">
+<link rel="stylesheet" href="style.css?v=66">
 
 <script>
 
@@ -226,7 +226,7 @@ if (!location.hash) {
 
         <p class="kicker rv">Твій beauty-простір у Дубно</p>
 
-        <h1 class="rv">Все в одному<br><span>місці</span></h1>
+        <h1 class="rv">Все для твоєї краси<br><span>в одному місці</span></h1>
 
         <p class="hero-sub rv">Студія краси в центрі Дубна</p>
 
@@ -2471,7 +2471,15 @@ if (!location.hash) {
 
             </label>
 
-            <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="fld">
+
+                <span>Коментар <i>необовʼязково</i></span>
+
+                <textarea name="comment" rows="2" placeholder="Наприклад: потрібне покриття, зручно після 15:00"></textarea>
+
+              </label>
+
+              <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <button class="btn btn--hot btn--full" type="submit">Передзвоніть мені</button>
 
@@ -2506,32 +2514,135 @@ if (!location.hash) {
                 </button>
 
                 <ul class="cselect-list" role="listbox" hidden>
-
-                  <li class="cselect-opt" role="option" data-val="Манікюр" data-price="від 600 ₴"><span>Манікюр</span><i>від 600 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Педикюр" data-price="від 350 ₴"><span>Педикюр</span><i>від 350 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Макіяж" data-price="1000 ₴"><span>Макіяж</span><i>1000 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Зачіска, укладка" data-price="від 800 ₴"><span>Зачіска, укладка</span><i>від 800 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Образ повністю" data-price="2500 ₴"><span>Образ повністю</span><i>2500 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Відновлення волосся / ботокс" data-price="від 400 ₴"><span>Відновлення волосся / ботокс</span><i>від 400 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Брови" data-price="від 300 ₴"><span>Брови</span><i>від 300 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Вії" data-price="від 150 ₴"><span>Вії</span><i>від 150 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Нарощення вій" data-price="від 500 ₴"><span>Нарощення вій</span><i>від 500 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Депіляція" data-price="від 50 ₴"><span>Депіляція</span><i>від 50 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Косметологія" data-price="від 625 ₴"><span>Косметологія</span><i>від 625 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг" data-price="від 2000 ₴"><span>SMAS-ліфтинг</span><i>від 2000 ₴</i></li>
-
-                  <li class="cselect-opt" role="option" data-val="Масаж" data-price="від 300 ₴"><span>Масаж</span><i>від 300 ₴</i></li>
+                    <li class="cselect-group">Манікюр</li>
+                    <li class="cselect-opt" role="option" data-val="Манікюр — Корекція гель-лак" data-price="600 ₴"><span>Корекція гель-лак</span><i>600 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Манікюр — Покриття гель, S (1–2 нігті)" data-price="700 ₴"><span>Покриття гель, S (1–2 нігті)</span><i>700 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Манікюр — Покриття гель, M (3–4 нігті)" data-price="800 ₴"><span>Покриття гель, M (3–4 нігті)</span><i>800 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Манікюр — Покриття гель, L (5+ нігтів)" data-price="1000 ₴"><span>Покриття гель, L (5+ нігтів)</span><i>1000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Манікюр — Нарощення, S (1–2 нігті)" data-price="800 ₴"><span>Нарощення, S (1–2 нігті)</span><i>800 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Манікюр — Нарощення, M (3–4 нігті)" data-price="900 ₴"><span>Нарощення, M (3–4 нігті)</span><i>900 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Манікюр — Нарощення, L (5+ нігтів)" data-price="1050 ₴"><span>Нарощення, L (5+ нігтів)</span><i>1050 ₴</i></li>
+                    <li class="cselect-group">Педикюр</li>
+                    <li class="cselect-opt" role="option" data-val="Педикюр — Повний педикюр, без покриття" data-price="600 ₴"><span>Повний педикюр, без покриття</span><i>600 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Педикюр — Повний педикюр + покриття" data-price="800 ₴"><span>Повний педикюр + покриття</span><i>800 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Педикюр — Гігієна, пальчики + покриття" data-price="550 ₴"><span>Гігієна, пальчики + покриття</span><i>550 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Педикюр — Гігієна, пальчики без покриття" data-price="350 ₴"><span>Гігієна, пальчики без покриття</span><i>350 ₴</i></li>
+                    <li class="cselect-group">Додатково</li>
+                    <li class="cselect-opt" role="option" data-val="Додатково — Дизайн, 1 нігтик" data-price="60 ₴"><span>Дизайн, 1 нігтик</span><i>60 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Додатково — Обробка оніхолізису" data-price="100 ₴"><span>Обробка оніхолізису</span><i>100 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Додатково — Для чоловіків" data-price="150 ₴"><span>Для чоловіків</span><i>150 ₴</i></li>
+                    <li class="cselect-group">Образ</li>
+                    <li class="cselect-opt" role="option" data-val="Образ — Весільний, макіяж + зачіска" data-price="2500 ₴"><span>Весільний, макіяж + зачіска</span><i>2500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Образ — Випускний, макіяж + зачіска" data-price="2500 ₴"><span>Випускний, макіяж + зачіска</span><i>2500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Образ — Великі церковні свята" data-price="2500 ₴"><span>Великі церковні свята</span><i>2500 ₴</i></li>
+                    <li class="cselect-group">Макіяж</li>
+                    <li class="cselect-opt" role="option" data-val="Макіяж — Нюд" data-price="1000 ₴"><span>Нюд</span><i>1000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Макіяж — Інстаграм, яскравий" data-price="1000 ₴"><span>Інстаграм, яскравий</span><i>1000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Макіяж — Вечірній" data-price="1000 ₴"><span>Вечірній</span><i>1000 ₴</i></li>
+                    <li class="cselect-group">Волосся</li>
+                    <li class="cselect-opt" role="option" data-val="Волосся — Укладка браш, з миттям" data-price="800 ₴"><span>Укладка браш, з миттям</span><i>800 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Волосся — Локони, голлівудська хвиля" data-price="1000 ₴"><span>Локони, голлівудська хвиля</span><i>1000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Волосся — Напівзібрана зачіска" data-price="1000 ₴"><span>Напівзібрана зачіска</span><i>1000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Волосся — Пучок, ракушка, хвіст + елемент" data-price="1000 ₴"><span>Пучок, ракушка, хвіст + елемент</span><i>1000 ₴</i></li>
+                    <li class="cselect-group">Брови</li>
+                    <li class="cselect-opt" role="option" data-val="Брови — Фарбування + корекція форми" data-price="400 ₴"><span>Фарбування + корекція форми</span><i>400 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Брови — Корекція форми" data-price="300 ₴"><span>Корекція форми</span><i>300 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Брови — Ламінування" data-price="450 ₴"><span>Ламінування</span><i>450 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Брови — Ламінування + фарбування" data-price="600 ₴"><span>Ламінування + фарбування</span><i>600 ₴</i></li>
+                    <li class="cselect-group">Вії та нарощення</li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Фарбування вій" data-price="150 ₴"><span>Фарбування вій</span><i>150 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Ламінування вій" data-price="600 ₴"><span>Ламінування вій</span><i>600 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Нарощення вій — Класика" data-price="500 ₴"><span>Нарощення вій — Класика</span><i>500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Нарощення вій — 2D" data-price="600 ₴"><span>Нарощення вій — 2D</span><i>600 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Нарощення вій — 3D" data-price="700 ₴"><span>Нарощення вій — 3D</span><i>700 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Нарощення вій — 4D / 6D" data-price="800 ₴"><span>Нарощення вій — 4D / 6D</span><i>800 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Промені та мокрий ефект" data-price="+100 ₴"><span>Промені та мокрий ефект</span><i>+100 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Зняття іншого майстра" data-price="+100 ₴"><span>Зняття іншого майстра</span><i>+100 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Вії та нарощення — Зняття мого нарощення без подальшого нарощення" data-price="+100 ₴"><span>Зняття мого нарощення без подальшого нарощення</span><i>+100 ₴</i></li>
+                    <li class="cselect-group">Депіляція</li>
+                    <li class="cselect-opt" role="option" data-val="Депіляція — Обличчя" data-price="150 ₴"><span>Обличчя</span><i>150 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Депіляція — Вушка" data-price="70 ₴"><span>Вушка</span><i>70 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Депіляція — Ніс" data-price="50 ₴"><span>Ніс</span><i>50 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Депіляція — Шия" data-price="100 ₴"><span>Шия</span><i>100 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Депіляція — Вусики" data-price="100 ₴"><span>Вусики</span><i>100 ₴</i></li>
+                    <li class="cselect-group">Комплекс</li>
+                    <li class="cselect-opt" role="option" data-val="Комплекс — Вії або брови + фарбування" data-price="1100 ₴"><span>Вії або брови + фарбування</span><i>1100 ₴</i></li>
+                    <li class="cselect-group">Гаряче та холодне відновлення</li>
+                    <li class="cselect-opt" role="option" data-val="Гаряче та холодне відновлення — Тотальна реконструкція (гаряче)" data-price="4000 ₴"><span>Тотальна реконструкція (гаряче)</span><i>4000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Гаряче та холодне відновлення — Кератинове вирівнювання" data-price="2500 ₴"><span>Кератинове вирівнювання</span><i>2500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Гаряче та холодне відновлення — Гарячий ботокс" data-price="2500 ₴"><span>Гарячий ботокс</span><i>2500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Гаряче та холодне відновлення — Холодне відновлення" data-price="1500 ₴"><span>Холодне відновлення</span><i>1500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Гаряче та холодне відновлення — Холодний ботокс" data-price="2500 ₴"><span>Холодний ботокс</span><i>2500 ₴</i></li>
+                    <li class="cselect-group">Бустери</li>
+                    <li class="cselect-opt" role="option" data-val="Бустери — Системний комплекс бустерів" data-price="1800 ₴"><span>Системний комплекс бустерів</span><i>1800 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Бустери — Зволоження" data-price="600 ₴"><span>Зволоження</span><i>600 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Бустери — Ліпіди" data-price="400 ₴"><span>Ліпіди</span><i>400 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Бустери — Протеїнове" data-price="400 ₴"><span>Протеїнове</span><i>400 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Бустери — Еластичність" data-price="600 ₴"><span>Еластичність</span><i>600 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Бустери — Амінокислотний" data-price="600 ₴"><span>Амінокислотний</span><i>600 ₴</i></li>
+                    <li class="cselect-group">Контурна пластика губ і обличчя</li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Губи — Револакс / Айлін" data-price="4375 ₴"><span>Губи — Револакс / Айлін</span><i>4375 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Губи — Стилейдж" data-price="6250 ₴"><span>Губи — Стилейдж</span><i>6250 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Губи — Сейфа Croma" data-price="6250 ₴"><span>Губи — Сейфа Croma</span><i>6250 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Губи — Ювідерм 2 (0,5 мл)" data-price="6875 ₴"><span>Губи — Ювідерм 2 (0,5 мл)</span><i>6875 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Губи — Ретач (0,5 мл)" data-price="уточнювати"><span>Губи — Ретач (0,5 мл)</span><i>уточнювати</i></li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Губи — Ювідерм Волюмі" data-price="8750 ₴"><span>Губи — Ювідерм Волюмі</span><i>8750 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Обличчя — Нижня та середня третина (1 мл)" data-price="8125–8750 ₴"><span>Обличчя — Нижня та середня третина (1 мл)</span><i>8125–8750 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Обличчя — 2 мл" data-price="11250 ₴"><span>Обличчя — 2 мл</span><i>11250 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Контурна пластика губ і обличчя — Обличчя — Револакс Sub Q" data-price="5625 ₴"><span>Обличчя — Револакс Sub Q</span><i>5625 ₴</i></li>
+                    <li class="cselect-group">Інʼєкції, догляд та апаратні процедури</li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Полімолочна кислота" data-price="11250 ₴"><span>Полімолочна кислота</span><i>11250 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Radiesse (1,5 мл)" data-price="12500 ₴"><span>Radiesse (1,5 мл)</span><i>12500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Чистка обличчя + пілінг" data-price="1190 ₴"><span>Чистка обличчя + пілінг</span><i>1190 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Доглядові процедури" data-price="1000–1500 ₴"><span>Доглядові процедури</span><i>1000–1500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Видалення папілом (1–5 / 5–9 / 10–15 шт.)" data-price="625 / 1250 / 1875 ₴"><span>Видалення папілом (1–5 / 5–9 / 10–15 шт.)</span><i>625 / 1250 / 1875 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Екзосомальна терапія дермапеном (2,5 мл)" data-price="1750 ₴"><span>Екзосомальна терапія дермапеном (2,5 мл)</span><i>1750 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Мезо / біоревіталізація — Elaxen PDRN" data-price="3750 ₴"><span>Мезо / біоревіталізація — Elaxen PDRN</span><i>3750 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — REJURAN C / REJURAN I" data-price="5000 ₴"><span>REJURAN C / REJURAN I</span><i>5000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — REJURAN HB" data-price="5625 ₴"><span>REJURAN HB</span><i>5625 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Розчинення філерів — Liporase" data-price="1250 ₴"><span>Розчинення філерів — Liporase</span><i>1250 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Ліполітики — тріада / Ліпотрофін" data-price="4375 / 1625 ₴"><span>Ліполітики — тріада / Ліпотрофін</span><i>4375 / 1625 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Бланш-терапія — Belotero Soft / Balance" data-price="9000 / 10375 ₴"><span>Бланш-терапія — Belotero Soft / Balance</span><i>9000 / 10375 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Інʼєкції, догляд та апаратні процедури — Бланш-терапія — Richesse" data-price="3750 ₴"><span>Бланш-терапія — Richesse</span><i>3750 ₴</i></li>
+                    <li class="cselect-group">Ботулінотерапія та акції</li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Диспорт (Франція) — Міжбрівʼя" data-price="2500 ₴"><span>Диспорт (Франція) — Міжбрівʼя</span><i>2500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Диспорт — Лоб + міжбрівʼя" data-price="5000 ₴"><span>Диспорт — Лоб + міжбрівʼя</span><i>5000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Диспорт — Очі, лоб, міжбрівʼя" data-price="7500 ₴"><span>Диспорт — Очі, лоб, міжбрівʼя</span><i>7500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Диспорт — Full face" data-price="10625 ₴"><span>Диспорт — Full face</span><i>10625 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Ботокс Allergan (Ірландія) — Міжбрівʼя" data-price="2500 ₴"><span>Ботокс Allergan (Ірландія) — Міжбрівʼя</span><i>2500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Ботокс Allergan — Лоб + міжбрівʼя" data-price="5000 ₴"><span>Ботокс Allergan — Лоб + міжбрівʼя</span><i>5000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Ботокс Allergan — Лоб, міжбрівʼя, очі" data-price="6875 ₴"><span>Ботокс Allergan — Лоб, міжбрівʼя, очі</span><i>6875 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Ботокс Allergan — Full face" data-price="10000 ₴"><span>Ботокс Allergan — Full face</span><i>10000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Медітоксин (Корея) — Лоб + міжбрівʼя" data-price="3125 ₴"><span>Медітоксин (Корея) — Лоб + міжбрівʼя</span><i>3125 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Медітоксин — Лоб, міжбрівʼя, очі" data-price="4375 ₴"><span>Медітоксин — Лоб, міжбрівʼя, очі</span><i>4375 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Медітоксин — Full face" data-price="7500 ₴"><span>Медітоксин — Full face</span><i>7500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Ботулінотерапія та акції — Акція — Ботокс + біо / PDRN" data-price="3125 ₴"><span>Акція — Ботокс + біо / PDRN</span><i>3125 ₴</i></li>
+                    <li class="cselect-group">SMAS-ліфтинг обличчя та тіла</li>
+                    <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг обличчя та тіла — SMAS-ліфтинг обличчя" data-price="3000 ₴"><span>SMAS-ліфтинг обличчя</span><i>3000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг обличчя та тіла — Овал обличчя (+ підборіддя, Aqua Recovery у подарунок)" data-price="5000 ₴"><span>Овал обличчя (+ підборіддя, Aqua Recovery у подарунок)</span><i>5000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг обличчя та тіла — Овал обличчя + підборіддя + шия" data-price="7000 ₴"><span>Овал обличчя + підборіддя + шия</span><i>7000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг обличчя та тіла — Обличчя + підборіддя + шия + декольте (+ подарунок)" data-price="8000 ₴"><span>Обличчя + підборіддя + шия + декольте (+ подарунок)</span><i>8000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг обличчя та тіла — Живіт / Внутрішня поверхня рук / Бічні складки спини" data-price="4000 ₴"><span>Живіт / Внутрішня поверхня рук / Бічні складки спини</span><i>4000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг обличчя та тіла — Внутрішня поверхня стегон" data-price="5000 ₴"><span>Внутрішня поверхня стегон</span><i>5000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг обличчя та тіла — Зовнішня поверхня стегон / Сіднична складка" data-price="7000 ₴"><span>Зовнішня поверхня стегон / Сіднична складка</span><i>7000 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг обличчя та тіла — Зона колін" data-price="2000 ₴"><span>Зона колін</span><i>2000 ₴</i></li>
+                    <li class="cselect-group">Загальний масаж (все тіло)</li>
+                    <li class="cselect-opt" role="option" data-val="Загальний масаж (все тіло) — Спортивний масаж (60 / 80 хв)" data-price="500 / 670 ₴"><span>Спортивний масаж (60 / 80 хв)</span><i>500 / 670 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Загальний масаж (все тіло) — Лімфодренажний (40 / 60 хв)" data-price="450 / 550 ₴"><span>Лімфодренажний (40 / 60 хв)</span><i>450 / 550 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Загальний масаж (все тіло) — Розслабляючий (60 / 80 хв)" data-price="400 / 600 ₴"><span>Розслабляючий (60 / 80 хв)</span><i>400 / 600 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Загальний масаж (все тіло) — Для вагітних (40 / 60 хв)" data-price="500 / 600 ₴"><span>Для вагітних (40 / 60 хв)</span><i>500 / 600 ₴</i></li>
+                    <li class="cselect-group">Частини тіла</li>
+                    <li class="cselect-opt" role="option" data-val="Частини тіла — Спина + руки (30 / 40 хв)" data-price="300 / 400 ₴"><span>Спина + руки (30 / 40 хв)</span><i>300 / 400 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Частини тіла — Шийно-комірцева + руки (30 / 40 хв)" data-price="300 / 400 ₴"><span>Шийно-комірцева + руки (30 / 40 хв)</span><i>300 / 400 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Частини тіла — Обличчя (30 хв)" data-price="300 ₴"><span>Обличчя (30 хв)</span><i>300 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Частини тіла — Для вагітних (60 хв)" data-price="500 ₴"><span>Для вагітних (60 хв)</span><i>500 ₴</i></li>
+                    <li class="cselect-group">Антицелюлітний і медовий</li>
+                    <li class="cselect-opt" role="option" data-val="Антицелюлітний і медовий — Антицелюлітний — все тіло (60 хв)" data-price="600 ₴"><span>Антицелюлітний — все тіло (60 хв)</span><i>600 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Антицелюлітний і медовий — Антицелюлітний — живіт / бока / руки (30 / 40 хв)" data-price="350 / 400 ₴"><span>Антицелюлітний — живіт / бока / руки (30 / 40 хв)</span><i>350 / 400 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Антицелюлітний і медовий — Антицелюлітний — ноги / сідниці (30 / 40 хв)" data-price="350 / 400 ₴"><span>Антицелюлітний — ноги / сідниці (30 / 40 хв)</span><i>350 / 400 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Антицелюлітний і медовий — Медовий — ніжки / живіт (40 хв)" data-price="500 ₴"><span>Медовий — ніжки / живіт (40 хв)</span><i>500 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Антицелюлітний і медовий — Медовий — живіт (30 хв)" data-price="350 ₴"><span>Медовий — живіт (30 хв)</span><i>350 ₴</i></li>
+                    <li class="cselect-opt" role="option" data-val="Антицелюлітний і медовий — Медовий — ніжки (30 хв)" data-price="350 ₴"><span>Медовий — ніжки (30 хв)</span><i>350 ₴</i></li>
 
                 </ul>
 
@@ -2679,7 +2790,15 @@ if (!location.hash) {
 
             </label>
 
-            <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="fld">
+
+                <span>Коментар <i>необовʼязково</i></span>
+
+                <textarea name="comment" rows="2" placeholder="Наприклад: потрібне покриття, зручно після 15:00"></textarea>
+
+              </label>
+
+              <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <button class="btn btn--hot btn--full" type="submit">Записатися</button>
 
@@ -2767,7 +2886,7 @@ if (!location.hash) {
 
 <script src="lead-config.js"></script>
 
-<script src="app.js?v=65"></script>
+<script src="app.js?v=66"></script>
 
 </body>
 

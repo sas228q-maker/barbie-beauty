@@ -616,6 +616,7 @@
       name: field(form, "name"),
       phone: field(form, "phone"),
       company: field(form, "company"),
+      comment: field(form, "comment"),
       service: field(form, "service"),
       services: selectedServiceLabels(),
       master: field(form, "master"),

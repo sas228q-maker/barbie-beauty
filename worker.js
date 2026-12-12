@@ -57,6 +57,7 @@ function buildText(data) {
     if (data.date) lines.push("Дата: " + clean(data.date));
     if (data.time) lines.push("Час: " + clean(data.time));
   }
+  if (data.comment) lines.push("Коментар: " + clean(data.comment));
   lines.push("", "Сайт: Barbie Beauty");
   return lines.join("\n");
 }

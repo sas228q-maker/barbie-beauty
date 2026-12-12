@@ -2343,3 +2343,39 @@ a.contact-item:hover {
 }
 .cselect-done:hover { color: #fff; background: rgba(255,46,136,.18); }
 .cselect-done:focus-visible { outline: 2px solid var(--hot); outline-offset: -2px; }
+
+/* заголовки разделов внутри списка услуг */
+.cselect-group {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 14px 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--hot);
+  background: rgba(18, 14, 22, .98);
+  border-top: 1px solid rgba(255, 46, 136, .16);
+  cursor: default;
+}
+.cselect-group:first-child { border-top: 0; }
+
+
+/* поле комментария в формах */
+.fld textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, .03);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.fld textarea::placeholder { color: var(--ink-3); }
+.fld textarea:focus-visible { outline: 2px solid var(--hot); outline-offset: 1px; }
+.fld span i { font-style: normal; color: var(--ink-3); font-size: 12px; font-weight: 500; }
